@@ -9,6 +9,7 @@
   <ItemGroup>
     <Folder Include="ViewModel\" />
     <Folder Include="wwwroot\familytree\" />
+    <Folder Include="wwwroot\lib\elkjs\" />
   </ItemGroup>
 
   <ItemGroup>

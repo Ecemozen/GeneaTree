@@ -44,6 +44,22 @@ namespace GeneaTree.Controllers
 
             return View(persons);
         }
+
+        // GET: Persons/TamSoyAgaci
+        public async Task<IActionResult> TamSoyAgaci()
+        {
+            var persons = await _context.Persons
+                .Include(p => p.Mother)
+                .Include(p => p.Father)
+                .Include(p => p.Spouse)
+                .Include(p => p.ChildrenFromMother)
+                .Include(p => p.ChildrenFromFather)
+                .AsNoTracking()
+                .ToListAsync();
+
+            return View(persons);
+        }
+
         // GET: Persons/Details/5
         public async Task<IActionResult> Details(int? id)
         {

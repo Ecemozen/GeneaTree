@@ -23,33 +23,45 @@
                 arayüz üzerinden kolayca görüntüleyebilirsiniz.
             </p>
 
-            <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
 
-                <a asp-controller="Persons"
-                   asp-action="Index"
-                   class="btn btn-primary btn-lg">
+    <a asp-controller="Persons"
+       asp-action="Index"
+       class="btn btn-primary btn-lg">
 
-                    👥 Kişileri Gör
+        <i class="bi bi-people-fill"></i>
+        Kişileri Gör
 
-                </a>
+    </a>
 
-                <a asp-controller="Persons"
-                   asp-action="Create"
-                   class="btn btn-success btn-lg">
+    <a asp-controller="Persons"
+       asp-action="Create"
+       class="btn btn-success btn-lg">
 
-                    ➕ Yeni Kişi Ekle
+        <i class="bi bi-person-plus-fill"></i>
+        Yeni Kişi Ekle
 
-                </a>
+    </a>
 
-                <a asp-controller="Persons"
-                   asp-action="SoyAgaci"
-                   class="btn btn-dark btn-lg">
+    <a asp-controller="Persons"
+       asp-action="SoyAgaci"
+       class="btn btn-dark btn-lg">
 
-                    🌳 Soy Ağacı
+        <i class="bi bi-diagram-2-fill"></i>
+      İnteraktif Soy Ağacı
 
-                </a>
+    </a>
 
-            </div>
+    <a asp-controller="Persons"
+       asp-action="TamSoyAgaci"
+       class="btn btn-info btn-lg text-white">
+
+        <i class="bi bi-diagram-3-fill"></i>
+        Tam Soy Ağacı
+
+    </a>
+
+</div>
 
         </div>
 
