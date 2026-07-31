@@ -1,0 +1,78 @@
+﻿@model GeneaTree.Models.Person
+
+@{
+    var persons = (List<GeneaTree.Models.Person>)ViewData["Persons"];
+    var drawn = (HashSet<int>)ViewData["Drawn"];
+
+    if (drawn.Contains(Model.Id))
+    {
+        return;
+    }
+
+    drawn.Add(Model.Id);
+
+    var spouse = Model.SpouseId.HasValue
+        ? persons.FirstOrDefault(x => x.Id == Model.SpouseId.Value)
+        : null;
+
+    if (spouse != null && !drawn.Contains(spouse.Id))
+    {
+        drawn.Add(spouse.Id);
+    }
+
+    var children = persons
+        .Where(p => p.FatherId == Model.Id || p.MotherId == Model.Id)
+        .OrderBy(p => p.FirstName)
+        .ThenBy(p => p.LastName)
+        .ToList();
+}
+
+<div class="family">
+
+    <div class="parents">
+
+        <div class="person-card">
+            <div class="person-name">
+                @Model.FirstName @Model.LastName
+            </div>
+
+            <div class="person-gender">
+                @(Model.Gender == "Erkek" ? "👨" : "👩")
+            </div>
+        </div>
+
+        @if (spouse != null)
+        {
+            <div class="heart">❤️</div>
+
+            <div class="person-card">
+
+                <div class="person-name">
+                    @spouse.FirstName @spouse.LastName
+                </div>
+
+                <div class="person-gender">
+                    @(spouse.Gender == "Erkek" ? "👨" : "👩")
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    @if (children.Any())
+    {
+        <div class="children">
+
+            @foreach (var child in children)
+            {
+              @await Html.PartialAsync(
+              "_PersonNode",
+               child,
+               ViewData)
+            }
+
+        </div>
+    }
+
+</div>

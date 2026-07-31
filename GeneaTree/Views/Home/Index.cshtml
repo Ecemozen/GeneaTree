@@ -1,0 +1,211 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="container py-5">
+
+    <!-- Hero Alanı -->
+    <div class="card shadow-lg border-0 rounded-4 mb-5">
+
+        <div class="card-body text-center p-5">
+
+            <h1 class="display-4 fw-bold text-primary mb-3">
+                👨‍👩‍👧‍👦 GeneaTree
+            </h1>
+
+            <h4 class="text-secondary mb-4">
+                Aile Ağacı Yönetim Sistemi
+            </h4>
+
+            <p class="lead text-muted mb-5">
+                GeneaTree ile aile bireylerinizi kayıt altına alabilir,
+                ilişkilerini düzenleyebilir ve soy ağacınızı modern bir
+                arayüz üzerinden kolayca görüntüleyebilirsiniz.
+            </p>
+
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+
+                <a asp-controller="Persons"
+                   asp-action="Index"
+                   class="btn btn-primary btn-lg">
+
+                    👥 Kişileri Gör
+
+                </a>
+
+                <a asp-controller="Persons"
+                   asp-action="Create"
+                   class="btn btn-success btn-lg">
+
+                    ➕ Yeni Kişi Ekle
+
+                </a>
+
+                <a asp-controller="Persons"
+                   asp-action="SoyAgaci"
+                   class="btn btn-dark btn-lg">
+
+                    🌳 Soy Ağacı
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- İstatistikler -->
+
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-4">
+
+            <div class="card shadow border-0 rounded-4 text-center h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="display-4 mb-2">👥</div>
+
+                    <h5 class="text-muted">
+                        Toplam Kişi
+                    </h5>
+
+                    <h2 class="fw-bold text-primary">
+                        @ViewBag.TotalPeople
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow border-0 rounded-4 text-center h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="display-4 mb-2">👨</div>
+
+                    <h5 class="text-muted">
+                        Erkek Sayısı
+                    </h5>
+
+                    <h2 class="fw-bold text-success">
+                        @ViewBag.MaleCount
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow border-0 rounded-4 text-center h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="display-4 mb-2">👩</div>
+
+                    <h5 class="text-muted">
+                        Kadın Sayısı
+                    </h5>
+
+                    <h2 class="fw-bold text-danger">
+                        @ViewBag.FemaleCount
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Özellikler -->
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="card shadow border-0 rounded-4 h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <div class="display-3 mb-3">
+                        👥
+                    </div>
+
+                    <h4 class="fw-bold">
+                        Kişi Yönetimi
+                    </h4>
+
+                    <p class="text-muted">
+                        Aile bireylerini kolayca ekleyebilir, düzenleyebilir,
+                        silebilir ve bilgilerini güncel tutabilirsiniz.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow border-0 rounded-4 h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <div class="display-3 mb-3">
+                        🌳
+                    </div>
+
+                    <h4 class="fw-bold">
+                        Soy Ağacı Görüntüleme
+                    </h4>
+
+                    <p class="text-muted">
+                        Anne, baba, eş ve çocuk ilişkilerini
+                        görsel bir aile ağacı üzerinde inceleyebilirsiniz.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow border-0 rounded-4 h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <div class="display-3 mb-3">
+                        📷
+                    </div>
+
+                    <h4 class="fw-bold">
+                        Fotoğraf ve Notlar
+                    </h4>
+
+                    <p class="text-muted">
+                        Her aile bireyi için fotoğraf yükleyebilir
+                        ve açıklama notları ekleyebilirsiniz.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

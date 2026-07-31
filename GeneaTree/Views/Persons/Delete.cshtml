@@ -1,0 +1,145 @@
+@model GeneaTree.Models.Person
+
+@{
+    ViewData["Title"] = "Kiþiyi Sil";
+}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header bg-danger text-white">
+
+                    <h2 class="mb-0">
+                        <i class="bi bi-trash-fill"></i>
+                        Kiþiyi Sil
+                    </h2>
+
+                </div>
+
+                <div class="card-body p-5">
+
+                    <div class="alert alert-warning text-center">
+
+                        <h4>
+                            Bu kiþiyi silmek istediðinize emin misiniz?
+                        </h4>
+
+                        <p class="mb-0">
+                            Bu iþlem geri alýnamaz.
+                        </p>
+
+                    </div>
+
+                    <div class="text-center mb-4">
+
+                        @if (!string.IsNullOrEmpty(Model.PhotoPath))
+                        {
+                            <img src="@Model.PhotoPath"
+                                 class="rounded-circle shadow"
+                                 style="width:180px;height:180px;object-fit:cover;border:5px solid #dc3545;" />
+                        }
+                        else
+                        {
+                            <img src="~/images/default-user.png"
+                                 class="rounded-circle shadow"
+                                 style="width:180px;height:180px;object-fit:cover;border:5px solid #dc3545;" />
+                        }
+
+                        <h3 class="mt-4 fw-bold">
+                            @Model.FirstName @Model.LastName
+                        </h3>
+
+                        <span class="badge bg-danger fs-6">
+                            @Model.Gender
+                        </span>
+
+                    </div>
+
+                    <table class="table table-striped">
+
+                        <tr>
+                            <th width="220">Anne</th>
+                            <td>
+                                @(Model.Mother != null
+                                    ? Model.Mother.FirstName + " " + Model.Mother.LastName
+                                    : "-")
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Baba</th>
+                            <td>
+                                @(Model.Father != null
+                                    ? Model.Father.FirstName + " " + Model.Father.LastName
+                                    : "-")
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Eþ</th>
+                            <td>
+                                @(Model.Spouse != null
+                                    ? Model.Spouse.FirstName + " " + Model.Spouse.LastName
+                                    : "-")
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Açýklama</th>
+                            <td>                                @if (string.IsNullOrWhiteSpace(Model.Notes))
+                                {
+                                    <span class="text-muted">
+                                        Açýklama bulunmuyor.
+                                    </span>
+                                }
+                                else
+                                {
+                                    @Model.Notes
+                                }
+
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                    <form asp-action="Delete" method="post">
+
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="d-flex justify-content-between mt-4">
+
+                            <a asp-action="Index"
+                               class="btn btn-outline-secondary btn-lg">
+
+                                <i class="bi bi-arrow-left"></i>
+                                Geri Dön
+
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-danger btn-lg">
+
+                                <i class="bi bi-trash-fill"></i>
+                                Kalýcý Olarak Sil
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

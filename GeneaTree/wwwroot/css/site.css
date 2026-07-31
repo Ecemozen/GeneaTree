@@ -1,0 +1,566 @@
+/* ==========================================
+   GENEATREE - SITE.CSS
+   Bölüm 1 : Genel Tasarým
+========================================== */
+
+html {
+    position: relative;
+    min-height: 100%;
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
+    background: #F5F7FB;
+    color: #1F2937;
+}
+
+
+
+/*==============================
+            NAVBAR
+===============================*/
+
+.navbar {
+    background: #1E3A8A !important;
+    padding: 15px 0;
+    box-shadow: 0 5px 20px rgba(0,0,0,.08);
+}
+
+.navbar-brand {
+    color: #fff !important;
+    font-size: 1.55rem;
+    font-weight: 700;
+}
+
+.nav-link {
+    color: rgba(255,255,255,.85) !important;
+    font-weight: 500;
+    transition: .25s;
+}
+
+    .nav-link:hover {
+        color: #fff !important;
+    }
+
+.navbar-toggler {
+    border: none;
+}
+
+
+
+/*==============================
+            CONTAINER
+===============================*/
+
+.container,
+.container-fluid {
+    padding-top: 25px;
+    padding-bottom: 25px;
+}
+
+
+
+/*==============================
+            CARD
+===============================*/
+
+.card {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,.08);
+    transition: .3s;
+}
+
+    .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 35px rgba(0,0,0,.14);
+    }
+
+.card-header {
+    background: #1E3A8A;
+    color: white;
+    font-weight: 600;
+    padding: 18px;
+}
+
+
+
+/*==============================
+            BUTTON
+===============================*/
+
+.btn {
+    border-radius: 12px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+    .btn:hover {
+        transform: translateY(-2px);
+    }
+
+.btn-primary {
+    background: #1E3A8A;
+    border-color: #1E3A8A;
+}
+
+    .btn-primary:hover {
+        background: #2449AE;
+        border-color: #2449AE;
+    }
+
+
+
+/*==============================
+            TABLE
+===============================*/
+
+.table {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+    .table th {
+        width: 220px;
+        font-weight: 600;
+        background: #F8FAFC;
+    }
+
+
+
+/*==============================
+            FORM
+===============================*/
+
+.form-control,
+.form-select {
+    border-radius: 12px;
+    border: 1px solid #D6DCE5;
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #3B82F6;
+        box-shadow: 0 0 0 .2rem rgba(59,130,246,.18);
+    }
+
+
+
+/*==============================
+          PERSON PHOTO
+===============================*/
+
+.person-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #E5E7EB;
+}
+
+
+
+/*==============================
+          PAGE TITLE
+===============================*/
+
+.page-title {
+    color: #1E3A8A;
+    font-weight: 700;
+}
+
+
+
+/*==============================
+            FOOTER
+===============================*/
+
+.footer {
+    margin-top: 20px;
+    padding: 12px 0;
+    text-align: center;
+    color: #6B7280;
+    border-top: 1px solid #E5E7EB;
+    background: white;
+}
+
+
+/*==============================
+          RESPONSIVE
+===============================*/
+
+@media(max-width:768px) {
+
+    .navbar-brand {
+        font-size: 1.25rem;
+    }
+
+    .person-photo {
+        width: 90px;
+        height: 90px;
+    }
+}
+/* ==========================================
+   GENEATREE - SITE.CSS
+   Bölüm 2 : Soy Aðacý
+========================================== */
+
+#treeWrapper {
+    overflow: auto;
+    padding: 50px;
+    min-height: 650px;
+    background: #F7F9FC;
+    border: 1px solid #E2E8F0;
+    border-radius: 25px;
+    cursor: grab;
+}
+
+    #treeWrapper:active {
+        cursor: grabbing;
+    }
+
+#treeContainer {
+    display: inline-block;
+    min-width: 100%;
+    text-align: center;
+    transform-origin: top center;
+    transition: .25s;
+}
+
+
+
+/*==============================
+          TREE NODE
+===============================*/
+
+.tree-node {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 35px;
+    position: relative;
+}
+
+
+
+/*==============================
+         FAMILY UNIT
+===============================*/
+
+.family-unit {
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+
+
+/*==============================
+        FAMILY CARD
+===============================*/
+
+.family-card {
+    display: flex;
+    gap: 25px;
+    align-items: stretch;
+    justify-content: center;
+    background: #EEF4FF;
+    border: 2px solid #D8E5FF;
+    border-radius: 24px;
+    padding: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+}
+
+
+
+/*==============================
+        PERSON CARD
+===============================*/
+
+.person-card {
+    width: 240px;
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: .30s;
+    box-shadow: 0 8px 20px rgba(0,0,0,.08);
+}
+
+    .person-card:hover {
+        transform: translateY(-8px);
+        border-color: #1E3A8A;
+        box-shadow: 0 20px 35px rgba(0,0,0,.14);
+    }
+
+
+
+/*==============================
+         SPOUSE CARD
+===============================*/
+
+.spouse {
+    border-color: #FF8FA3;
+}
+
+    .spouse:hover {
+        border-color: #FF4D6D;
+    }
+
+
+
+/*==============================
+          PHOTO
+===============================*/
+
+.tree-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #1E3A8A;
+    transition: .30s;
+}
+
+.person-card:hover .tree-photo {
+    transform: scale(1.05);
+}
+
+.spouse .tree-photo {
+    border-color: #FF4D6D;
+}
+
+
+
+/*==============================
+            TEXT
+===============================*/
+
+.person-card h5 {
+    margin-top: 15px;
+    font-weight: 700;
+}
+
+.person-card p {
+    margin-bottom: 8px;
+    font-size: .93rem;
+}
+
+.person-card .badge {
+    font-size: .90rem;
+}
+
+.person-card .btn {
+    margin-top: 10px;
+}
+
+
+
+/*==============================
+       MARRIAGE LINE
+===============================*/
+
+.marriage-line {
+    width: 50px;
+    height: 4px;
+    background: #FF4D6D;
+    align-self: center;
+    border-radius: 50px;
+    margin-top: 70px;
+}
+
+
+
+/*==============================
+        CHILDREN LINE
+===============================*/
+
+.children-line {
+    width: 4px;
+    height: 45px;
+    background: #1E3A8A;
+    border-radius: 50px;
+}
+/* ==========================================
+   GENEATREE - SITE.CSS
+   Bölüm 3 : Responsive & Efektler
+========================================== */
+
+
+/*==============================
+         CHILDREN AREA
+===============================*/
+
+.children {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 60px;
+    margin-top: 30px;
+    position: relative;
+    flex-wrap: wrap;
+}
+
+    .children::before {
+        content: "";
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100% - 80px);
+        height: 4px;
+        background: #1E3A8A;
+        border-radius: 50px;
+    }
+
+
+
+/*==============================
+        ANIMATIONS
+===============================*/
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tree-node {
+    animation: fadeUp .45s ease;
+}
+
+
+
+/*==============================
+          SCROLLBAR
+===============================*/
+
+#treeWrapper::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+#treeWrapper::-webkit-scrollbar-thumb {
+    background: #C7D2FE;
+    border-radius: 20px;
+}
+
+#treeWrapper::-webkit-scrollbar-track {
+    background: #EEF2FF;
+}
+
+
+
+/*==============================
+        RESPONSIVE
+===============================*/
+
+@media(max-width:992px) {
+
+    .family-unit {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .family-card {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .marriage-line {
+        width: 4px;
+        height: 35px;
+        margin: 0;
+    }
+
+    .children {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+        .children::before {
+            display: none;
+        }
+}
+
+
+
+@media(max-width:768px) {
+
+    #treeWrapper {
+        padding: 20px;
+    }
+
+    .tree-node {
+        margin: 20px;
+    }
+
+    .person-card {
+        width: 210px;
+    }
+
+    .tree-photo {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+
+
+@media(max-width:576px) {
+
+    .person-card {
+        width: 100%;
+        max-width: 280px;
+    }
+}
+
+
+
+/*==============================
+        SMALL EFFECTS
+===============================*/
+
+.person-card {
+    overflow: hidden;
+}
+
+    .person-card h5 {
+        color: #1E3A8A;
+    }
+
+    .person-card .btn {
+        width: 100%;
+    }
+
+.family-card:hover {
+    box-shadow: 0 18px 35px rgba(0,0,0,.12);
+}
+
+.tree-photo {
+    background: #F8FAFC;
+}
+
+.badge {
+    border-radius: 8px;
+}
+
+.btn {
+    transition: all .25s ease;
+}
+body {
+    padding-bottom: 160px;
+}

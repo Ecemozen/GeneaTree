@@ -1,0 +1,332 @@
+@model GeneaTree.Models.Person
+
+@{
+    ViewData["Title"] = "Kiþi Detayý";
+}
+
+<div class="container py-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-10">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header bg-primary text-white py-3">
+
+                    <h2 class="mb-0">
+                        <i class="bi bi-person-badge-fill"></i>
+                        Kiþi Bilgileri
+                    </h2>
+
+                </div>
+
+                <div class="card-body p-5">
+
+                    <div class="row">
+
+                        <div class="col-md-4 text-center">
+
+                            @if (!string.IsNullOrEmpty(Model.PhotoPath))
+                            {
+                                <img src="@Model.PhotoPath"
+                                     class="rounded-circle shadow"
+                                     style="width:220px;height:220px;object-fit:cover;border:5px solid #1E3A8A;" />
+                            }
+                            else
+                            {
+                                <img src="~/images/default-user.png"
+                                     class="rounded-circle shadow"
+                                     style="width:220px;height:220px;object-fit:cover;border:5px solid #1E3A8A;" />
+                            }
+
+                            <h3 class="mt-4">
+
+                                @Model.FirstName @Model.LastName
+
+                            </h3>
+
+                            <span class="badge bg-primary fs-6 px-3 py-2">
+
+                                @Model.Gender
+
+                            </span>
+
+                        </div>
+
+                        <div class="col-md-8">
+
+                            <table class="table table-striped table-hover">
+
+                                <tr>
+
+                                    <th width="220">
+                                        Ad
+                                    </th>
+
+                                    <td>
+
+                                        @Model.FirstName
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <th>
+
+                                        Soyad
+
+                                    </th>
+
+                                    <td>
+
+                                        @Model.LastName
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <th>
+
+                                        Cinsiyet
+
+                                    </th>
+
+                                    <td>
+
+                                        @Model.Gender
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <th>
+
+                                        Anne
+
+                                    </th>
+
+                                    <td>
+
+                                        @(Model.Mother != null
+                                            ? Model.Mother.FirstName + " " + Model.Mother.LastName
+                                            : "Bulunmuyor")
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <th>
+
+                                        Baba
+
+                                    </th>
+
+                                    <td>
+
+                                        @(Model.Father != null
+                                            ? Model.Father.FirstName + " " + Model.Father.LastName
+                                            : "Bulunmuyor")
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <th>
+
+                                        Eþ
+
+                                    </th>
+
+                                    <td>
+
+                                        @(Model.Spouse != null
+                                            ? Model.Spouse.FirstName + " " + Model.Spouse.LastName
+                                            : "Bulunmuyor")
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <th>
+
+                                        Açýklama
+
+                                    </th>
+
+                                    <td>                                        @if (string.IsNullOrWhiteSpace(Model.Notes))
+                                        {
+                                            <span class="text-muted">
+                                                Açýklama bulunmuyor.
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            @Model.Notes
+                                        }
+
+                                    </td>
+
+                                </tr>
+
+                            </table>
+
+                            <div class="mt-4">
+
+                                <h4 class="mb-3">
+
+                                    <i class="bi bi-people-fill"></i>
+                                    Aile Bilgileri
+
+                                </h4>
+
+                                <div class="row">
+
+                                    <div class="col-md-4 mb-3">
+
+                                        <div class="card border-primary">
+
+                                            <div class="card-body text-center">
+
+                                                <h6>Anne</h6>
+
+                                                @if (Model.Mother != null)
+                                                {
+                                                    <strong>
+                                                        @Model.Mother.FirstName @Model.Mother.LastName
+                                                    </strong>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">
+                                                        Kayýt Yok
+                                                    </span>
+                                                }
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-4 mb-3">
+
+                                        <div class="card border-success">
+
+                                            <div class="card-body text-center">
+
+                                                <h6>Baba</h6>
+
+                                                @if (Model.Father != null)
+                                                {
+                                                    <strong>
+                                                        @Model.Father.FirstName @Model.Father.LastName
+                                                    </strong>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">
+                                                        Kayýt Yok
+                                                    </span>
+                                                }
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-4 mb-3">
+
+                                        <div class="card border-danger">
+
+                                            <div class="card-body text-center">
+
+                                                <h6>Eþ</h6>
+
+                                                @if (Model.Spouse != null)
+                                                {
+                                                    <strong>
+                                                        @Model.Spouse.FirstName @Model.Spouse.LastName
+                                                    </strong>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">
+                                                        Kayýt Yok
+                                                    </span>
+                                                }
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer bg-light">
+
+                    <div class="d-flex justify-content-between">
+
+                        <a asp-action="Index"
+                           class="btn btn-outline-secondary">
+
+                            <i class="bi bi-arrow-left"></i>
+                            Geri Dön
+
+                        </a>
+
+                        <div>
+
+                            <a asp-action="Edit"
+                               asp-route-id="@Model.Id"
+                               class="btn btn-warning">
+
+                                <i class="bi bi-pencil-square"></i>
+                                Düzenle
+
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@Model.Id"
+                               class="btn btn-danger">
+
+                                <i class="bi bi-trash"></i>
+                                Sil
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
